@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrystalForce — Premium Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #e8f4f8;
+    --frost: #c5dfe8;
+    --arctic: #0a3d5c;
+    --deep: #041e30;
+    --spark: #00d4ff;
+    --glow: #7fffd4;
+    --warm: #f5f0eb;
+    --mid: #6b9ab0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--warm);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 900;
+    padding: 1.4rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(4,30,48,0.95), transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--spark);
+    text-shadow: 0 0 30px rgba(0,212,255,0.5);
+  }
+
+  .logo span { color: var(--warm); }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--frost);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav ul a:hover { color: var(--spark); }
+
+  .nav-cta {
+    background: var(--spark);
+    color: var(--deep) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: box-shadow 0.3s, background 0.3s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--glow) !important;
+    box-shadow: 0 0 24px rgba(127,255,212,0.5);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(0,212,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(127,255,212,0.06) 0%, transparent 70%),
+      linear-gradient(135deg, #041e30 0%, #0a3d5c 50%, #041e30 100%);
+    z-index: 0;
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 1; padding-right: 3rem; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--spark);
+    border: 1px solid rgba(0,212,255,0.3);
+    padding: 0.4rem 1rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--warm);
+    margin-bottom: 0.2em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 .accent {
+    color: var(--spark);
+    text-shadow: 0 0 60px rgba(0,212,255,0.4);
+    font-style: italic;
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.75em;
+    display: block;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 1.5rem 0 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--spark);
+    color: var(--deep);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .btn-primary:hover {
+    background: var(--glow);
+    box-shadow: 0 0 40px rgba(0,212,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    color: var(--frost);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--spark); }
+
+  .btn-ghost::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: currentColor;
+    display: inline-block;
+    transition: width 0.3s;
+  }
+
+  .btn-ghost:hover::before { width: 40px; }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeLeft 1s 0.4s ease both;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 380px; height: 460px;
+  }
+
+  .h-card {
+    position: absolute;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .h-card-1 {
+    width: 300px; height: 380px;
+    top: 40px; left: 50px;
+    background: linear-gradient(145deg, #0a3d5c, #062840);
+    border: 1px solid rgba(0,212,255,0.15);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,212,255,0.05);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .h-card-2 {
+    width: 180px; height: 120px;
+    bottom: 10px; left: 10px;
+    background: rgba(0,212,255,0.07);
+    border: 1px solid rgba(0,212,255,0.2);
+    backdrop-filter: blur(12px);
+    padding: 1rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+
+  .h-card-3 {
+    width: 140px; height: 100px;
+    top: 10px; right: 0;
+    background: rgba(127,255,212,0.06);
+    border: 1px solid rgba(127,255,212,0.15);
+    backdrop-filter: blur(12px);
+    padding: 1rem;
+  }
+
+  .clean-icon {
+    font-size: 3rem;
+    line-height: 1;
+  }
+
+  .card-stat {
+    text-align: center;
+  }
+
+  .card-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--spark);
+    line-height: 1;
+  }
+
+  .card-stat .lbl {
+    font-size: 0.7rem;
+    color: var(--mid);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .mini-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--glow);
+  }
+
+  .mini-stat .lbl {
+    font-size: 0.65rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .orb1 {
+    width: 200px; height: 200px;
+    background: rgba(0,212,255,0.15);
+    top: -50px; right: -30px;
+  }
+
+  .orb2 {
+    width: 150px; height: 150px;
+    background: rgba(127,255,212,0.1);
+    bottom: -20px; left: -10px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid rgba(0,212,255,0.1);
+    border-bottom: 1px solid rgba(0,212,255,0.1);
+    padding: 1rem 0;
+    background: rgba(0,212,255,0.03);
+    overflow: hidden;
+    position: relative; z-index: 2;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--mid);
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .marquee-item .dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--spark);
+    flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 8rem 4rem;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 5rem;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--spark);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 0.95;
+    color: var(--warm);
+  }
+
+  .section-title em {
+    font-family: 'DM Serif Display', serif;
+    color: var(--glow);
+    font-style: italic;
+  }
+
+  .section-desc {
+    color: var(--mid);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 300px;
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(0,212,255,0.08);
+  }
+
+  .service-card {
+    background: var(--deep);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .service-card:hover { background: #071e2e; }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-card .icon-wrap {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(0,212,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .service-card:hover .icon-wrap {
+    border-color: var(--spark);
+    box-shadow: 0 0 20px rgba(0,212,255,0.2);
+  }
+
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--warm);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card .service-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+
+  .service-card .service-features li {
+    font-size: 0.8rem;
+    color: var(--frost);
+    display: flex; align-items: center; gap: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+
+  .service-card .service-features li::before {
+    content: '→';
+    color: var(--spark);
+    font-size: 0.75rem;
+  }
+
+  .service-number {
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(0,212,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.4s;
+  }
+
+  .service-card:hover .service-number { color: rgba(0,212,255,0.07); }
+
+  /* ── WIDE FEATURE ── */
+  .feature-wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0;
+  }
+
+  .feature-wide-img {
+    background: linear-gradient(135deg, #0a3d5c, #041e30);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 280px;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-wide-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,212,255,0.1), transparent 70%);
+  }
+
+  .feature-wide-content {
+    padding: 3rem 2.5rem;
+    background: var(--deep);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .feature-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--glow);
+    border: 1px solid rgba(127,255,212,0.2);
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.2rem;
+    width: fit-content;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 8rem 4rem;
+    background: linear-gradient(180deg, var(--deep) 0%, #050f1a 50%, var(--deep) 100%);
+  }
+
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 5rem;
+    position: relative;
+  }
+
+  .how-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--spark), var(--glow), var(--spark), transparent);
+    opacity: 0.3;
+  }
+
+  .step {
+    padding: 0 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 4rem; height: 4rem;
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--spark);
+    background: var(--deep);
+    position: relative; z-index: 1;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .step:hover .step-num {
+    border-color: var(--spark);
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+
+  .step h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--warm);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+
+  .step p {
+    font-size: 0.87rem;
+    color: var(--mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .reviews {
+    padding: 8rem 4rem;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(0,212,255,0.06);
+    margin-top: 5rem;
+  }
+
+  .review-card {
+    background: var(--deep);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+
+  .review-card:hover { background: #071e2e; }
+
+  .stars {
+    color: var(--spark);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+  }
+
+  .review-card blockquote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    color: var(--warm);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .reviewer {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--arctic), var(--spark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  .reviewer-info .name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--warm);
+  }
+
+  .reviewer-info .role {
+    font-size: 0.75rem;
+    color: var(--mid);
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    margin: 0 4rem 6rem;
+    background: linear-gradient(135deg, #0a3d5c, #062840);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    right: -100px; top: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08), transparent 70%);
+  }
+
+  .cta-band h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    line-height: 0.95;
+    color: var(--warm);
+    position: relative; z-index: 1;
+  }
+
+  .cta-band h2 em {
+    font-family: 'DM Serif Display', serif;
+    color: var(--spark);
+    font-style: italic;
+  }
+
+  .cta-band p {
+    color: var(--mid);
+    font-size: 0.95rem;
+    margin-top: 0.8rem;
+    font-weight: 300;
+    position: relative; z-index: 1;
+  }
+
+  .cta-band-actions {
+    display: flex; flex-direction: column; gap: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  .phone-cta {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+  }
+
+  .phone-cta strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--glow);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(0,212,255,0.1);
+    padding: 3rem 4rem 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  footer h5 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--spark);
+    margin-bottom: 1.2rem;
+  }
+
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  footer ul a {
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 0.88rem;
+    transition: color 0.3s;
+  }
+
+  footer ul a:hover { color: var(--warm); }
+
+  .footer-brand p {
+    color: var(--mid);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    font-weight: 300;
+    max-width: 280px;
+    margin-top: 0.8rem;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(0,212,255,0.07);
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .footer-bottom p {
+    font-size: 0.78rem;
+    color: rgba(107,154,176,0.5);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .h-card-1 { animation: float 6s ease-in-out infinite; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav, .hero, .services, .how, .reviews { padding-left: 2rem; padding-right: 2rem; }
+    .hero { grid-template-columns: 1fr; padding-top: 8rem; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .feature-wide { grid-column: auto; grid-template-columns: 1fr; }
+    .how-steps { grid-template-columns: 1fr 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .cta-band { margin: 0 2rem 4rem; padding: 3rem; grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Crystal<span>Force</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">✦ Premium Cleaning Services</div>
+    <h1>
+      We Make <span class="accent">Everything</span>
+      Spotless
+    </h1>
+    <p>From stubborn floor stains to kitchen grease, large utensils to car exteriors — our professional team delivers immaculate results using industrial-grade techniques.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get Free Quote</a>
+      <a href="#services" class="btn-ghost">See Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="glow-orb orb1"></div>
+      <div class="glow-orb orb2"></div>
+
+      <div class="h-card h-card-1">
+        <div class="clean-icon">🧼</div>
+        <div class="card-stat">
+          <div class="num">2,400+</div>
+          <div class="lbl">Jobs Completed</div>
+        </div>
+        <div class="card-stat">
+          <div class="num">4.98</div>
+          <div class="lbl">Average Rating</div>
+        </div>
+      </div>
+
+      <div class="h-card h-card-2">
+        <div class="mini-stat">
+          <div class="num">99%</div>
+          <div class="lbl">Satisfaction</div>
+        </div>
+        <div class="mini-stat">
+          <div class="lbl" style="font-size:0.7rem;color:#00d4ff;">Same-day service available</div>
+        </div>
+      </div>
+
+      <div class="h-card h-card-3">
+        <div style="font-size:1.6rem;margin-bottom:0.4rem;">🚗</div>
+        <div class="mini-stat">
+          <div class="num">✦ NEW</div>
+          <div class="lbl">Remote Car Clean</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="dot"></span>Floor Stain Removal</div>
+    <div class="marquee-item"><span class="dot"></span>Kitchen Deep Clean</div>
+    <div class="marquee-item"><span class="dot"></span>Large Utensil Sanitization</div>
+    <div class="marquee-item"><span class="dot"></span>Remote Car Cleaning</div>
+    <div class="marquee-item"><span class="dot"></span>Glass & Window Cleansing</div>
+    <div class="marquee-item"><span class="dot"></span>Industrial Equipment</div>
+    <div class="marquee-item"><span class="dot"></span>Eco-Friendly Solutions</div>
+    <div class="marquee-item"><span class="dot"></span>Floor Stain Removal</div>
+    <div class="marquee-item"><span class="dot"></span>Kitchen Deep Clean</div>
+    <div class="marquee-item"><span class="dot"></span>Large Utensil Sanitization</div>
+    <div class="marquee-item"><span class="dot"></span>Remote Car Cleaning</div>
+    <div class="marquee-item"><span class="dot"></span>Glass & Window Cleansing</div>
+    <div class="marquee-item"><span class="dot"></span>Industrial Equipment</div>
+    <div class="marquee-item"><span class="dot"></span>Eco-Friendly Solutions</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-tag">✦ What We Do</div>
+      <h2 class="section-title">Our <em>Services</em></h2>
+    </div>
+    <p class="section-desc">Every surface. Every stain. Every time — we show up and get it done.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <div class="icon-wrap">🪵</div>
+      <h3>Floor Stain Removal</h3>
+      <p>Industrial-strength extraction technology eliminates years of embedded stains from tile, hardwood, marble, vinyl, and concrete floors.</p>
+      <ul class="service-features">
+        <li>Deep steam cleaning</li>
+        <li>Grout line restoration</li>
+        <li>Wax & sealant finish</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-number">02</div>
+      <div class="icon-wrap">🍳</div>
+      <h3>Kitchen Deep Clean</h3>
+      <p>Thorough degreasing of all kitchen surfaces — from stovetops and oven interiors to range hoods, backsplashes, and countertops.</p>
+      <ul class="service-features">
+        <li>Oven & hood degreasing</li>
+        <li>Backsplash restoration</li>
+        <li>Food-safe sanitization</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-number">03</div>
+      <div class="icon-wrap">🫕</div>
+      <h3>Large Utensil Cleaning</h3>
+      <p>Professional-grade sanitation of industrial pots, trays, catering equipment, BBQ grills, and commercial kitchen tools.</p>
+      <ul class="service-features">
+        <li>High-pressure washing</li>
+        <li>Rust & scale removal</li>
+        <li>Health-code compliant</li>
+      </ul>
+    </div>
+
+    <div class="service-card feature-wide reveal">
+      <div class="feature-wide-img">
+        <span style="position:relative;z-index:1;font-size:5rem;">🚗</span>
+      </div>
+      <div class="feature-wide-content">
+        <div class="feature-badge">🌟 New Service</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:0.04em;color:var(--warm);margin-bottom:0.8rem;">Remote Car Cleaning</h3>
+        <p style="font-size:0.92rem;color:var(--mid);line-height:1.7;font-weight:300;margin-bottom:1.5rem;">We come to you — wherever your vehicle is parked. Full exterior wash, interior vacuuming, tire shine, and crystal-clear glass polishing. No need to drive to a car wash ever again.</p>
+        <ul class="service-features">
+          <li>Exterior pressure wash & wax</li>
+          <li>Crystal glass cleansing & polish</li>
+          <li>Interior vacuum & wipe-down</li>
+          <li>Tire & rim detailing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-number">05</div>
+      <div class="icon-wrap">🪟</div>
+      <h3>Glass & Window Cleansing</h3>
+      <p>Streak-free results on all glass surfaces — windows, shower screens, storefronts, mirrors, and frameless glass panels.</p>
+      <ul class="service-features">
+        <li>Streak-free treatment</li>
+        <li>Hard water stain removal</li>
+        <li>Frame & seal cleaning</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-number">06</div>
+      <div class="icon-wrap">🏭</div>
+      <h3>Industrial Equipment</h3>
+      <p>Heavy-duty cleaning for commercial appliances, processing machinery, walk-in coolers, and large-scale catering infrastructure.</p>
+      <ul class="service-features">
+        <li>On-site service</li>
+        <li>Chemical-free options</li>
+        <li>Inspection report included</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header reveal" style="max-width:100%;">
+    <div>
+      <div class="section-tag">✦ Our Process</div>
+      <h2 class="section-title">How It <em>Works</em></h2>
+    </div>
+    <p class="section-desc">Simple, fast, transparent — from booking to sparkling results.</p>
+  </div>
+
+  <div class="how-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h4>Book Online</h4>
+      <p>Choose your service, pick a date and time, and receive instant confirmation — no phone calls needed.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h4>We Arrive</h4>
+      <p>Our certified team arrives on time with all equipment and eco-friendly cleaning agents.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h4>Deep Clean</h4>
+      <p>We execute the service thoroughly, following a precise checklist tailored to your job.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h4>Inspect & Sign Off</h4>
+      <p>You walk through and approve. We don't leave until you're 100% satisfied — guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-tag">✦ Testimonials</div>
+      <h2 class="section-title">What Clients <em>Say</em></h2>
+    </div>
+    <p class="section-desc">Over 500 five-star reviews across platforms. Real people, real results.</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The tile floors in my restaurant haven't looked this good in years. They removed 4-year-old grease stains I thought were permanent."</blockquote>
+      <div class="reviewer">
+        <div class="avatar">MK</div>
+        <div class="reviewer-info">
+          <div class="name">Marcus K.</div>
+          <div class="role">Restaurant Owner</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"They came to my office parking lot and detailed my car during my workday. Glass is crystal clear, interior smells amazing. 10/10 service."</blockquote>
+      <div class="reviewer">
+        <div class="avatar">SL</div>
+        <div class="reviewer-info">
+          <div class="name">Sophia L.</div>
+          <div class="role">Marketing Director</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Our catering pots hadn't been professionally cleaned in 2 years. CrystalForce made them look factory new. We'll be booking monthly."</blockquote>
+      <div class="reviewer">
+        <div class="avatar">AJ</div>
+        <div class="reviewer-info">
+          <div class="name">Amara J.</div>
+          <div class="role">Catering Manager</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band" id="contact">
+  <div>
+    <h2>Ready for a <em>Spotless</em><br>Space?</h2>
+    <p>Get a free, no-obligation quote today. We serve residential, commercial, and industrial clients.</p>
+  </div>
+  <div class="cta-band-actions">
+    <a href="#" class="btn-primary" style="text-align:center;">Book a Free Quote</a>
+    <div class="phone-cta">
+      Or call us directly
+      <strong>+1 (800) CRYSTAL</strong>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo" style="font-size:1.5rem;">Crystal<span>Force</span></div>
+    <p>Premium cleaning services for floors, kitchens, utensils, vehicles, and glass. Serving residential and commercial clients.</p>
+  </div>
+  <div>
+    <h5>Services</h5>
+    <ul>
+      <li><a href="#">Floor Cleaning</a></li>
+      <li><a href="#">Kitchen Clean</a></li>
+      <li><a href="#">Large Utensils</a></li>
+      <li><a href="#">Car Cleaning</a></li>
+      <li><a href="#">Glass Cleansing</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Company</h5>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Team</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Contact</h5>
+    <ul>
+      <li><a href="#">hello@crystalforce.co</a></li>
+      <li><a href="#">+1 (800) CRYSTAL</a></li>
+      <li><a href="#">Locations</a></li>
+      <li><a href="#">Get Quote</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2026 CrystalForce Cleaning Co. All rights reserved.</p>
+  <p>Privacy Policy · Terms of Service</p>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    document.querySelectorAll('nav ul a').forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--spark)' : '';
+    });
+  });
+</script>
+</body>
+</html>
